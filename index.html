@@ -243,39 +243,57 @@
     .nav-btn span { font-size: 1.35rem; margin-bottom: 2px; }
     .nav-btn.active { color: var(--primary); font-weight: bold; border-top: 3px solid var(--primary); }
 
-    /* פוטר */
+    /* פוטר עדין וקומפקטי */
     .app-footer {
       text-align: center;
-      padding: 20px 14px;
-      font-size: 0.85rem;
+      padding: 16px 14px;
+      font-size: 0.8rem;
       color: var(--muted);
       max-width: 600px;
       margin: 0 auto;
-    }
-
-    .app-footer a { color: var(--primary); text-decoration: none; }
-
-    .footer-actions {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
     }
 
-    .btn-donate, .btn-thanks {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: center;
+    .app-footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
-      border: none;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text) !important;
+      transition: background 0.2s;
     }
 
-    .btn-donate { background-color: var(--accent); color: #1e293b; }
-    .btn-thanks { background-color: #25D366; color: white !important; }
+    .mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .mini-btn.thanks {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: #15803d !important;
+    }
+
+    .mini-btn.donate {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #b45309 !important;
+    }
 
     /* מודל תרומה */
     .modal {
@@ -339,15 +357,11 @@
   <main id="contentArea" class="content-area"></main>
 
   <footer class="app-footer">
-    <p>פותח על ידי <strong>tgsofts</strong> | <a href="mailto:tziongvili@gmail.com">tziongvili@gmail.com</a></p>
-    <div class="footer-actions">
-      <button id="donateBtn" class="btn-donate">☕ לתרומה / Bit / PayBox (052-5914007)</button>
-      <a id="thanksBtn" href="#" target="_blank" rel="noopener" class="btn-thanks">
-  💬 להגיד תודה בוואטסאפ
-</a>
-
-
-    </div>
+    <span>פותח ע"י <strong>tgsofts</strong></span>
+    <span>•</span>
+    <a href="mailto:tziongvili@gmail.com">tziongvili@gmail.com</a>
+    <button id="donateBtn" class="mini-btn donate">☕ תרומה</button>
+    <a id="thanksBtn" href="#" target="_blank" rel="noopener" class="mini-btn thanks">💬 תודה</a>
   </footer>
 
   <nav class="bottom-nav">
