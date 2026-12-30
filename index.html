@@ -4,14 +4,333 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Berlingo - מדריך האינסטלטור | tgsofts</title>
-  <link rel="stylesheet" href="base.css" />
-  <link rel="stylesheet" href="components.css" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1e6bb8;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 85px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .app-header h1 { font-size: 1.3rem; margin-bottom: 2px; }
+    .app-header p { font-size: 0.85rem; opacity: 0.9; margin-bottom: 12px; }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .content-area {
+      padding: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border-right: 4px solid var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .card h2 { font-size: 1.05rem; color: var(--primary); }
+
+    .badge {
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card p, .card li { font-size: 0.95rem; line-height: 1.5; color: #334155; }
+    .card ol { padding-right: 20px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .tag-row {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* טבלאות מידות קריאות לנייד */
+    .tables-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .size-table th {
+      background-color: #e0f2fe;
+      color: var(--primary);
+      padding: 8px 10px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .size-table tr:first-child th {
+      background-color: var(--primary);
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .size-table td {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .size-table tbody tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* מחשבוני שטח */
+    .calc-group { margin-top: 12px; }
+    .calc-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .calc-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: var(--bg);
+    }
+    .calc-result {
+      margin-top: 14px;
+      padding: 12px;
+      background: #e0f2fe;
+      color: var(--primary);
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* צ'ק-ליסט ציוד לרכב */
+    .checklist-summary {
+      background: white;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-size: 0.95rem;
+    }
+
+    .btn-reset {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check-list-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* ניווט תחתון */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: white;
+      display: flex;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .nav-btn span { font-size: 1.35rem; margin-bottom: 2px; }
+    .nav-btn.active { color: var(--primary); font-weight: bold; border-top: 3px solid var(--primary); }
+
+    /* פוטר */
+    .app-footer {
+      text-align: center;
+      padding: 20px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .app-footer a { color: var(--primary); text-decoration: none; }
+
+    .footer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-donate, .btn-thanks {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-donate { background-color: var(--accent); color: #1e293b; }
+    .btn-thanks { background-color: #25D366; color: white !important; }
+
+    /* מודל תרומה */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal.hidden { display: none; }
+
+    .modal-content {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .phone-display {
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+      margin: 14px 0;
+      letter-spacing: 1px;
+    }
+
+    .modal-buttons { display: flex; gap: 10px; }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: var(--border); color: var(--text); }
+    .feedback-text { margin-top: 10px; color: #16a34a; font-weight: bold; font-size: 0.9rem; }
+  </style>
 </head>
 <body>
 
   <header class="app-header">
     <h1>🚐 Berlingo | מדריך האינסטלטור</h1>
-    <p>תקלות, חומרים, כלים ומחשבונים בשטח</p>
+    <p>תקלות, חומרים, כלים, מחשבונים וציוד ברכב</p>
     <div class="search-box">
       <input type="search" id="searchInput" placeholder="חפש תקלה, ניפל, פשתן, דוד..." />
     </div>
@@ -35,7 +354,6 @@
     <button class="nav-btn" data-tab="tools"><span>🧰</span><small>ארגז כלים</small></button>
     <button class="nav-btn" data-tab="calc"><span>📐</span><small>מחשבונים</small></button>
     <button class="nav-btn" data-tab="checklist"><span>🚐</span><small>ציוד ברכב</small></button>
-
   </nav>
 
   <div id="donateModal" class="modal hidden">
