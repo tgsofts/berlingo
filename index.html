@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Berlingo - מדריך האינסטלטור | tgsofts</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="components.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>🚐 Berlingo | מדריך האינסטלטור</h1>
+    <p>תקלות, חומרים, כלים ומחשבונים בשטח</p>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="חפש תקלה, ניפל, פשתן, דוד..." />
+    </div>
+  </header>
+
+  <main id="contentArea" class="content-area"></main>
+
+  <footer class="app-footer">
+    <p>פותח על ידי <strong>tgsofts</strong> | <a href="mailto:tziongvili@gmail.com">tziongvili@gmail.com</a></p>
+    <div class="footer-actions">
+      <button id="donateBtn" class="btn-donate">☕ לתרומה / Bit / PayBox (052-5914007)</button>
+      <a href="https://wa.me!" target="_blank" class="btn-thanks">
+        💬 להגיד תודה בוואטסאפ
+      </a>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tasks"><span>📋</span><small>מה עושים?</small></button>
+    <button class="nav-btn" data-tab="materials"><span>🔩</span><small>חומרים ואיטום</small></button>
+    <button class="nav-btn" data-tab="tools"><span>🧰</span><small>ארגז כלים</small></button>
+    <button class="nav-btn" data-tab="calc"><span>📐</span><small>מחשבונים</small></button>
+  </nav>
+
+  <div id="donateModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>תודה על התמיכה! 🙏</h3>
+      <p>ניתן להעביר תרומה ב-<strong>Bit</strong> או <strong>PayBox</strong> למספר:</p>
+      <div class="phone-display">052-5914007</div>
+      <div class="modal-buttons">
+        <button id="copyPhoneBtn" class="btn-primary">📋 העתק מספר</button>
+        <button id="closeModalBtn" class="btn-secondary">סגור</button>
+      </div>
+      <p id="copyFeedback" class="feedback-text"></p>
+    </div>
+  </div>
+
+  <!-- טעינת כל המודולים ישירות מאותה תיקייה -->
+  <script src="tasks.js"></script>
+  <script src="materials.js"></script>
+  <script src="tools.js"></script>
+  <script src="render.js"></script>
+  <script src="calc.js"></script>
+  <script src="modal.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

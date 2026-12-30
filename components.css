@@ -1,0 +1,128 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  background: white;
+  display: flex;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  z-index: 100;
+}
+
+.nav-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.nav-btn span { font-size: 1.4rem; margin-bottom: 2px; }
+.nav-btn.active { color: var(--primary); font-weight: bold; border-top: 3px solid var(--primary); }
+
+.app-footer {
+  text-align: center;
+  padding: 20px 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.app-footer a { color: var(--primary); text-decoration: none; }
+
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-donate, .btn-thanks {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-donate { background-color: var(--accent); color: #1e293b; }
+.btn-thanks { background-color: #25D366; color: white !important; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 200;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.phone-display {
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+  letter-spacing: 1px;
+}
+
+.modal-buttons { display: flex; gap: 10px; }
+
+.btn-primary, .btn-secondary {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-secondary { background: var(--border); color: var(--text); }
+.feedback-text { margin-top: 10px; color: #16a34a; font-weight: bold; font-size: 0.9rem; }
+
+.calc-group { margin-top: 12px; }
+.calc-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+.calc-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--bg);
+}
+.calc-result {
+  margin-top: 14px;
+  padding: 12px;
+  background: #e0f2fe;
+  color: var(--primary);
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
