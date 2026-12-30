@@ -2,11 +2,12 @@ function initDonateModal() {
   const phone = "0525914007";
   const intlPhone = "972" + phone.substring(1);
 
-  // הגדרת כפתור תודה בוואטסאפ
+  // הרכבת קישור וואטסאפ מלא ותקני
   const thanksBtn = document.getElementById("thanksBtn");
   if (thanksBtn) {
     const msg = encodeURIComponent("תודה רבה על אפליקציית האינסטלטור Berlingo!");
-    thanksBtn.href = "https://whatsapp.com" + intlPhone + "&text=" + msg;
+    const baseUrl = ["https://", "https://whatsapp.com", "/send?phone="].join("");
+    thanksBtn.href = baseUrl + intlPhone + "&text=" + msg;
   }
 
   // טיפול במודל תרומה
@@ -31,4 +32,3 @@ function initDonateModal() {
     });
   });
 }
-
