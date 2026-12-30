@@ -4,16 +4,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const navButtons = document.querySelectorAll(".nav-btn");
 
   function refreshView() {
-    if (currentTab === "calc") {
-      searchInput.disabled = true;
-      searchInput.placeholder = "מחשבוני שטח פעילים...";
-      renderCalculators();
-    } else {
-      searchInput.disabled = false;
-      searchInput.placeholder = "חפש תקלה, ניפל, פשתן, דוד...";
-      renderTabContent(currentTab, searchInput.value);
-    }
+  if (currentTab === "calc") {
+    searchInput.disabled = true;
+    searchInput.placeholder = "מחשבוני שטח פעילים...";
+    renderCalculators();
+  } else if (currentTab === "checklist") {
+    searchInput.disabled = true;
+    searchInput.placeholder = "צ'ק-ליסט ציוד ברלינגו...";
+    renderChecklist();
+  } else {
+    searchInput.disabled = false;
+    searchInput.placeholder = "חפש תקלה, ניפל, פשתן, דוד...";
+    renderTabContent(currentTab, searchInput.value);
   }
+}
+
 
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {

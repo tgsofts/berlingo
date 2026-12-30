@@ -2,9 +2,37 @@ window.BERLINGO_DATA = window.BERLINGO_DATA || {};
 
 window.BERLINGO_DATA.materials = [
   {
-    title: "טבלת המרת מידות: צול למילימטר (מים וביוב)",
+    title: "טבלת המרת מידות: צול למילימטר",
     category: "מידות ותקינה",
-    description: "מים (SP/PEX): 1/2 צול = 16 מ\"מ | 3/4 צול = 20 מ\"מ | 1 צול = 25 מ\"מ | 1.25 צול = 32 מ\"מ. ביוב (PVC/PP): 1.25 צול = 32 מ\"מ | 1.5 צול = 40 מ\"מ | 2 צול = 50 מ\"מ | 4 צול = 110 מ\"מ.",
+    html: `
+      <div class="tables-wrap">
+        <table class="size-table">
+          <thead>
+            <tr><th colspan="2">💧 צנרת מים (SP / PEX)</th></tr>
+            <tr><th>מידה בצול</th><th>קוטר במ"מ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span dir="ltr">1/2"</span> צול</td><td><strong>16 מ"מ</strong></td></tr>
+            <tr><td><span dir="ltr">3/4"</span> צול</td><td><strong>20 מ"מ</strong></td></tr>
+            <tr><td><span dir="ltr">1"</span> צול</td><td><strong>25 מ"מ</strong></td></tr>
+            <tr><td><span dir="ltr">1.25"</span> צול</td><td><strong>32 מ"מ</strong></td></tr>
+          </tbody>
+        </table>
+
+        <table class="size-table">
+          <thead>
+            <tr><th colspan="2">🚽 צנרת ביוב (PVC / PP)</th></tr>
+            <tr><th>מידה בצול</th><th>קוטר במ"מ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span dir="ltr">1.25"</span> צול</td><td><strong>32 מ"מ</strong></td></tr>
+            <tr><td><span dir="ltr">1.5"</span> צול</td><td><strong>40 מ"מ</strong></td></tr>
+            <tr><td><span dir="ltr">2"</span> צול</td><td><strong>50 מ"מ</strong></td></tr>
+            <tr><td><span dir="ltr">4"</span> צול</td><td><strong>110 מ"מ</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
     tip: "בהברגות מתכת/פליז המידה נמדדת תמיד בצול (1/2, 3/4), ובצינורות פלסטיק בקוטר חיצוני במילימטרים."
   },
   {

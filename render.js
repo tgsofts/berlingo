@@ -4,10 +4,12 @@ function renderTabContent(tab, filterText = "") {
   const query = filterText.trim().toLowerCase();
 
   const filtered = items.filter((item) => {
+    const cleanHtml = (item.html || "").replace(/<[^>]*>/g, " ");
     const textPool = [
       item.title,
       item.category,
       item.description || "",
+      cleanHtml,
       item.needed || "",
       ...(item.steps || [])
     ].join(" ").toLowerCase();
@@ -32,13 +34,15 @@ function renderTabContent(tab, filterText = "") {
           <div class="tag-row"><strong>🧰 צריך בשטח:</strong> ${item.needed}</div>
         </article>`;
     }
+
+    const bodyContent = item.html ? item.html : `<p>${item.description}</p>`;
     return `
       <article class="card">
         <div class="card-header">
           <h2>${item.title}</h2>
           <span class="badge">${item.category}</span>
         </div>
-        <p>${item.description}</p>
+        ${bodyContent}
         <div class="tag-row"><strong>💡 טיפ זהב:</strong> ${item.tip}</div>
       </article>`;
   }).join("");
