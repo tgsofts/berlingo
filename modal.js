@@ -6,7 +6,9 @@ function initDonateModal() {
   const thanksBtn = document.getElementById("thanksBtn");
   if (thanksBtn) {
     const msg = encodeURIComponent("תודה רבה על אפליקציית האינסטלטור Berlingo!");
-    const baseUrl = ["https://", "https://whatsapp.com", "/send?phone="].join("");
+    // const baseUrl = ["https://", "https://whatsapp.com", "/send?phone="].join("");
+    const baseUrl = ["https://api.", "whatsapp.com", "/send?phone="].join("");
+
     thanksBtn.href = baseUrl + intlPhone + "&text=" + msg;
   }
 
