@@ -1,4 +1,15 @@
 function initDonateModal() {
+  const phone = "0525914007";
+  const intlPhone = "972" + phone.substring(1);
+
+  // הגדרת כפתור תודה בוואטסאפ
+  const thanksBtn = document.getElementById("thanksBtn");
+  if (thanksBtn) {
+    const msg = encodeURIComponent("תודה רבה על אפליקציית האינסטלטור Berlingo!");
+    thanksBtn.href = "https://whatsapp.com" + intlPhone + "&text=" + msg;
+  }
+
+  // טיפול במודל תרומה
   const donateBtn = document.getElementById("donateBtn");
   const donateModal = document.getElementById("donateModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
@@ -15,8 +26,9 @@ function initDonateModal() {
   });
 
   copyPhoneBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText("0525914007").then(() => {
+    navigator.clipboard.writeText(phone).then(() => {
       copyFeedback.textContent = "המספר 052-5914007 הועתק בהצלחה!";
     });
   });
 }
+
